@@ -1,41 +1,833 @@
-⚡ Circuit Lab ⚡
-By Othman Ahmad Jefrey • G1-B
-⭐
-⭐
-⭐
-⭐
-⭐
-OTHMAN
-Othman Ahmad Jefrey
-Grade 1 — Class B  ⚡  Young Scientist
-Tap a friend below to start learning about circuits!
-🧑‍🤝‍🧑
-Friends
-⚡
-Circuit
-🛠️
-Build it
-🧠
-Quiz
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Circuit Lab — Othman G1-B</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;min-height:100vh;background:#FFF8E7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.app{max-width:520px;margin:0 auto;padding:12px 12px 50px}
+.header{background:#FF6B35;border-radius:22px;padding:14px 20px 12px;text-align:center;margin-bottom:11px}
+.header h1{font-size:22px;font-weight:800;color:#fff}
+.header p{font-size:12px;color:#FFE0CC;margin-top:2px}
+.stars-row{display:flex;justify-content:center;gap:5px;margin-top:7px}
+.star{font-size:22px;opacity:0.28;transition:all .3s}
+.star.lit{opacity:1;transform:scale(1.2)}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:11px}
+.nb{border:none;border-radius:14px;padding:9px 4px 7px;background:#FFE4CC;cursor:pointer;font-family:inherit;font-size:11px;font-weight:700;color:#CC4400;display:flex;flex-direction:column;align-items:center;gap:2px;-webkit-appearance:none;transition:all .15s}
+.nb .ni{font-size:19px}
+.nb.on{background:#FF6B35;color:#fff}
+.nb:active{transform:scale(0.95)}
+.scr{display:none}.scr.on{display:block}
 
-+
--
-Sparky
-The Battery
+.chars{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:11px}
+.cc{border:3px solid #FFD0B0;border-radius:20px;padding:10px 6px 12px;text-align:center;cursor:pointer;background:#fff;transition:all .2s;position:relative;overflow:hidden}
+.cc.on{border-color:#FF6B35;background:#FFF3EE;transform:translateY(-3px)}
+.cc:active{transform:scale(0.96)}
+.cc svg{display:block;margin:0 auto 4px}
+.cc .cname{font-size:13px;font-weight:800;color:#222}
+.cc .crole{font-size:10px;color:#999;margin-top:1px}
+.talking-ring{position:absolute;inset:-3px;border-radius:22px;border:3px solid #FF6B35;opacity:0;pointer-events:none;transition:opacity .2s}
+.cc.talking .talking-ring{animation:pulse-ring 0.6s ease infinite alternate}
+@keyframes pulse-ring{from{opacity:0.3;transform:scale(1)}to{opacity:1;transform:scale(1.04)}}
+.bounce{animation:bounce .4s ease}
+@keyframes bounce{0%,100%{transform:translateY(-3px)}50%{transform:translateY(-10px)}}
 
-+
--
-Lumi
-The LED
+.speech-box{background:#fff;border:2.5px solid #FF6B35;border-radius:18px;padding:14px 16px;font-size:14px;line-height:1.75;color:#333;position:relative;min-height:82px;transition:all .3s}
+.speech-box::before{content:'';position:absolute;top:-13px;left:28px;border:7px solid transparent;border-bottom-color:#FF6B35}
+.speech-box::after{content:'';position:absolute;top:-9px;left:30px;border:5px solid transparent;border-bottom-color:#fff}
+.speech-box strong{color:#FF6B35}
+.sound-wave{display:inline-flex;align-items:flex-end;gap:2px;height:14px;margin-left:6px;vertical-align:middle;opacity:0;transition:opacity .2s}
+.sound-wave.on{opacity:1}
+.sw-bar{width:3px;border-radius:2px;background:#FF6B35;animation:sw 0.5s ease infinite alternate}
+.sw-bar:nth-child(1){height:4px;animation-delay:0s}
+.sw-bar:nth-child(2){height:10px;animation-delay:.1s}
+.sw-bar:nth-child(3){height:7px;animation-delay:.2s}
+.sw-bar:nth-child(4){height:12px;animation-delay:.05s}
+.sw-bar:nth-child(5){height:5px;animation-delay:.15s}
+@keyframes sw{from{transform:scaleY(0.4)}to{transform:scaleY(1)}}
 
-COPPER
-Copper
-The Tape
-Hi! I am Sparky the battery!
+.circ-wrap{background:#fff;border:2px solid #FFD0B0;border-radius:20px;padding:12px;margin-bottom:10px}
+.hint{text-align:center;font-size:12px;color:#aaa;margin-bottom:7px}
+.info-panel{border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.65;color:#333;margin-bottom:10px;border:2.5px solid #ddd;background:#fafafa;min-height:52px;transition:all .3s}
+.info-panel strong{color:#FF6B35}
+.big-btn{width:100%;padding:15px;border:none;border-radius:18px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;-webkit-appearance:none;transition:all .2s}
+.big-btn:active{transform:scale(0.97)}
+.elec-indicator{text-align:center;font-size:12px;margin-top:7px;height:16px;color:#4CAF50;font-weight:700;letter-spacing:1px;opacity:0;transition:opacity .3s}
+.elec-indicator.on{opacity:1}
+
+.prog-label{font-size:13px;color:#888;margin-bottom:5px;font-weight:600}
+.prog-track{background:#FFE4CC;border-radius:99px;height:14px;overflow:hidden;margin-bottom:11px}
+.prog-fill{height:14px;border-radius:99px;background:#FF6B35;transition:width .5s}
+.steps-wrap{display:flex;flex-direction:column;gap:7px}
+.sc{border-radius:18px;overflow:hidden;border:2.5px solid #FFD0B0;background:#fff;transition:border-color .2s}
+.sc.open{border-color:#FF6B35}
+.sc.done{border-color:#4CAF50;background:#F1FFF4}
+.sh{display:flex;align-items:center;gap:10px;padding:12px;cursor:pointer}
+.snum{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;color:#fff;flex-shrink:0}
+.stitle{font-size:14px;font-weight:700;color:#222;flex:1}
+.sarrow{font-size:15px;color:#ccc;transition:transform .2s;flex-shrink:0}
+.sc.open .sarrow{transform:rotate(90deg);color:#FF6B35}
+.sb{display:none;padding:2px 12px 14px 60px;font-size:14px;color:#555;line-height:1.75}
+.sc.open .sb{display:block}
+.done-btn{margin-top:10px;padding:10px 22px;border:none;border-radius:12px;background:#4CAF50;color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;-webkit-appearance:none}
+.done-btn:active{transform:scale(0.96)}
+
+.qwrap{background:#fff;border:2.5px solid #FFD0B0;border-radius:22px;padding:16px}
+.qface{font-size:50px;display:block;text-align:center;margin-bottom:6px;transition:all .3s}
+.qscore{text-align:center;font-size:12px;color:#aaa;margin-bottom:10px;font-weight:700}
+.qtxt{font-size:16px;font-weight:800;color:#222;margin-bottom:13px;text-align:center;line-height:1.5}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:11px}
+.qo{padding:13px 8px;border:2.5px solid #FFD0B0;border-radius:14px;background:#FFF8F0;color:#333;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;-webkit-appearance:none;text-align:center;transition:all .15s}
+.qo:active{transform:scale(0.96)}
+.qo.ok{border-color:#4CAF50;background:#E8F5E9;color:#1B5E20}
+.qo.no{border-color:#E53935;background:#FFEBEE;color:#B71C1C}
+.qfb{border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:11px;display:none;line-height:1.6;font-weight:600;text-align:center}
+.qfb.show{display:block}
+.qfb.good{background:#E8F5E9;color:#1B5E20;border:2px solid #4CAF50}
+.qfb.bad{background:#FFEBEE;color:#B71C1C;border:2px solid #E53935}
+.qnext{width:100%;padding:14px;border:none;border-radius:15px;background:#FF6B35;color:#fff;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;-webkit-appearance:none}
+.qnext:active{transform:scale(0.97)}
+
+.celebrate{text-align:center;padding:16px 8px}
+.celebrate .big{font-size:58px;display:block;margin-bottom:10px}
+.celebrate h2{font-size:21px;font-weight:800;color:#FF6B35;margin-bottom:6px}
+.celebrate p{font-size:14px;color:#888;line-height:1.6}
+.cert{background:#FFF8E7;border:3px solid #FF6B35;border-radius:20px;padding:18px;margin:12px 0}
+.cert .medal{font-size:46px;display:block;margin-bottom:6px}
+.cert h3{font-size:17px;font-weight:800;color:#FF6B35;margin-bottom:3px}
+.cert p{font-size:12px;color:#aaa}
+.confetti-row{font-size:24px;letter-spacing:4px;margin-bottom:8px}
+
+.welcome{display:flex;flex-direction:column;align-items:center;gap:10px;background:#fff;border:2.5px solid #FFD0B0;border-radius:22px;padding:18px 14px;margin-bottom:11px}
+.othman-avatar{width:90px;height:90px;border-radius:50%;border:3px solid #FF6B35;overflow:visible;display:block}
+.welcome-name{font-size:16px;font-weight:800;color:#FF6B35;text-align:center}
+.welcome-sub{font-size:12px;color:#aaa;text-align:center;margin-top:-6px}
+.welcome-msg{font-size:13px;color:#555;text-align:center;line-height:1.6;padding:0 4px}
+
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="header">
+  <h1>⚡ Circuit Lab ⚡</h1>
+  <p>By <strong style="color:#FFD93D">Othman Ahmad Jefrey</strong> &bull; G1-B</p>
+  <div class="stars-row">
+    <span class="star" id="s0">⭐</span>
+    <span class="star" id="s1">⭐</span>
+    <span class="star" id="s2">⭐</span>
+    <span class="star" id="s3">⭐</span>
+    <span class="star" id="s4">⭐</span>
+  </div>
+</div>
 
 
+<div class="welcome">
+  <!-- Othman cartoon avatar: dark hair, brown eyes, teal shirt -->
+  <svg class="othman-avatar" width="90" height="90" viewBox="0 0 90 90">
+    <!-- neck -->
+    <rect x="37" y="68" width="16" height="14" rx="4" fill="#F5C9A0"/>
+    <!-- teal shirt -->
+    <rect x="18" y="76" width="54" height="20" rx="8" fill="#009688"/>
+    <!-- shirt collar -->
+    <path d="M37 78 L45 86 L53 78" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- shirt text hint -->
+    <text x="45" y="92" text-anchor="middle" font-size="7" fill="white" font-weight="700" opacity="0.7">OTHMAN</text>
+    <!-- head -->
+    <ellipse cx="45" cy="42" rx="28" ry="30" fill="#F5C9A0"/>
+    <!-- dark hair — top sweep like photo -->
+    <path d="M17 36 Q18 10 45 10 Q72 10 73 36 Q68 18 45 18 Q22 18 17 36Z" fill="#1A1A2A"/>
+    <!-- side undercut left -->
+    <path d="M17 36 Q16 44 18 52 Q20 36 24 30Z" fill="#1A1A2A"/>
+    <!-- hair sweep across forehead -->
+    <path d="M22 22 Q38 14 60 18 Q50 16 35 22 Q28 24 22 22Z" fill="#2A2A3A"/>
+    <!-- left ear -->
+    <ellipse cx="17" cy="44" rx="5" ry="7" fill="#F0BC94"/>
+    <ellipse cx="17" cy="44" rx="3" ry="5" fill="#E8A882"/>
+    <!-- right ear -->
+    <ellipse cx="73" cy="44" rx="5" ry="7" fill="#F0BC94"/>
+    <ellipse cx="73" cy="44" rx="3" ry="5" fill="#E8A882"/>
+    <!-- eyebrows — thick like photo -->
+    <path d="M28 34 Q36 30 40 33" fill="none" stroke="#1A1A2A" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M50 33 Q54 30 62 34" fill="none" stroke="#1A1A2A" stroke-width="2.8" stroke-linecap="round"/>
+    <!-- eyes — large dark brown like photo -->
+    <ellipse cx="34" cy="41" rx="7" ry="7.5" fill="white"/>
+    <ellipse cx="56" cy="41" rx="7" ry="7.5" fill="white"/>
+    <circle cx="34" cy="42" r="5.5" fill="#3D1F00"/>
+    <circle cx="56" cy="42" r="5.5" fill="#3D1F00"/>
+    <circle cx="34" cy="42" r="3.5" fill="#1A0A00"/>
+    <circle cx="56" cy="42" r="3.5" fill="#1A0A00"/>
+    <!-- eye shine -->
+    <circle cx="36" cy="40" r="1.5" fill="white"/>
+    <circle cx="58" cy="40" r="1.5" fill="white"/>
+    <!-- eyelashes top -->
+    <path d="M27 37 Q34 33 41 37" fill="none" stroke="#1A1A2A" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M49 37 Q56 33 63 37" fill="none" stroke="#1A1A2A" stroke-width="1.2" stroke-linecap="round"/>
+    <!-- nose -->
+    <path d="M43 50 Q45 56 47 50" fill="none" stroke="#D4956A" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- slight smile — mouth slightly open like photo -->
+    <path d="M36 62 Q45 68 54 62" fill="none" stroke="#C47A5A" stroke-width="2" stroke-linecap="round"/>
+    <!-- teeth hint -->
+    <path d="M39 63 Q45 66 51 63" fill="white" stroke="none"/>
+    <!-- cheeks -->
+    <circle cx="26" cy="55" r="7" fill="#FFAAAA" opacity="0.3"/>
+    <circle cx="64" cy="55" r="7" fill="#FFAAAA" opacity="0.3"/>
+  </svg>
+  <div class="welcome-name">Othman Ahmad Jefrey</div>
+  <div class="welcome-sub">Grade 1 — Class B &nbsp;⚡&nbsp; Young Scientist</div>
+  <div class="welcome-msg">Tap a friend below to start learning about circuits!</div>
+</div>
 
+<div class="nav">
+  <button class="nb on" id="nb-team" onclick="go('team')"><span class="ni">🧑‍🤝‍🧑</span>Friends</button>
+  <button class="nb" id="nb-circ" onclick="go('circ')"><span class="ni">⚡</span>Circuit</button>
+  <button class="nb" id="nb-build" onclick="go('build')"><span class="ni">🛠️</span>Build it</button>
+  <button class="nb" id="nb-quiz" onclick="go('quiz')"><span class="ni">🧠</span>Quiz</button>
+</div>
 
+<!-- FRIENDS -->
+<div class="scr on" id="scr-team">
+  <div class="chars">
+    <div class="cc on" id="cc-sparky" onclick="pickChar('sparky')">
+      <div class="talking-ring"></div>
+      <svg width="70" height="88" viewBox="0 0 72 90">
+        <rect x="24" y="2" width="24" height="8" rx="3" fill="#8888AA"/>
+        <rect x="6" y="8" width="60" height="76" rx="10" fill="#3A3A5C" stroke="#1A1A2E" stroke-width="2"/>
+        <rect x="12" y="30" width="48" height="5" rx="2" fill="#55557A"/>
+        <rect x="12" y="40" width="48" height="5" rx="2" fill="#55557A"/>
+        <rect x="12" y="50" width="48" height="5" rx="2" fill="#55557A"/>
+        <text x="36" y="26" text-anchor="middle" font-size="14" font-weight="800" fill="#FFD93D">+</text>
+        <text x="36" y="72" text-anchor="middle" font-size="12" fill="#AAAACC">-</text>
+        <circle cx="24" cy="63" r="7" fill="white"/>
+        <circle cx="48" cy="63" r="7" fill="white"/>
+        <circle cx="25" cy="64" r="3.5" fill="#1A1A1A"/>
+        <circle cx="49" cy="64" r="3.5" fill="#1A1A1A"/>
+        <circle cx="26" cy="62" r="1.2" fill="white"/>
+        <circle cx="50" cy="62" r="1.2" fill="white"/>
+        <path d="M22 74 Q36 82 50 74" fill="none" stroke="#FFD93D" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="18" cy="70" r="5" fill="#FF6B6B" opacity="0.5"/>
+        <circle cx="54" cy="70" r="5" fill="#FF6B6B" opacity="0.5"/>
+      </svg>
+      <div class="cname">Sparky</div>
+      <div class="crole">The Battery</div>
+    </div>
+    <div class="cc" id="cc-lumi" onclick="pickChar('lumi')">
+      <div class="talking-ring"></div>
+      <svg width="70" height="88" viewBox="0 0 72 90">
+        <ellipse cx="36" cy="36" rx="34" ry="32" fill="#C8F5CA" opacity="0.6"/>
+        <path d="M14 46 Q14 4 36 4 Q58 4 58 46 Z" fill="#4CAF50" stroke="#2E7D32" stroke-width="2"/>
+        <path d="M22 18 Q26 10 34 8" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+        <rect x="14" y="44" width="44" height="10" rx="4" fill="#BDBDBD" stroke="#9E9E9E" stroke-width="1.5"/>
+        <line x1="26" y1="54" x2="26" y2="72" stroke="#9E9E9E" stroke-width="3" stroke-linecap="round"/>
+        <line x1="46" y1="54" x2="46" y2="64" stroke="#9E9E9E" stroke-width="3" stroke-linecap="round"/>
+        <text x="20" y="80" text-anchor="middle" font-size="8" fill="#E53935" font-weight="700">+</text>
+        <text x="48" y="74" text-anchor="middle" font-size="8" fill="#2196F3" font-weight="700">-</text>
+        <circle cx="28" cy="28" r="7" fill="white"/>
+        <circle cx="44" cy="28" r="7" fill="white"/>
+        <circle cx="29" cy="29" r="3.5" fill="#1A1A1A"/>
+        <circle cx="45" cy="29" r="3.5" fill="#1A1A1A"/>
+        <circle cx="30" cy="27" r="1.2" fill="white"/>
+        <circle cx="46" cy="27" r="1.2" fill="white"/>
+        <path d="M26 38 Q36 46 46 38" fill="none" stroke="#1B5E20" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="20" cy="35" r="5" fill="#FF6B6B" opacity="0.45"/>
+        <circle cx="52" cy="35" r="5" fill="#FF6B6B" opacity="0.45"/>
+        <line x1="8" y1="12" x2="4" y2="8" stroke="#FFD93D" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="64" y1="12" x2="68" y2="8" stroke="#FFD93D" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="36" y1="2" x2="36" y2="0" stroke="#FFD93D" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <div class="cname">Lumi</div>
+      <div class="crole">The LED</div>
+    </div>
+    <div class="cc" id="cc-copper" onclick="pickChar('copper')">
+      <div class="talking-ring"></div>
+      <svg width="70" height="88" viewBox="0 0 72 90">
+        <ellipse cx="36" cy="50" rx="30" ry="12" fill="#A05A20" stroke="#7A3F10" stroke-width="1.5"/>
+        <rect x="6" y="28" width="60" height="26" rx="4" fill="#C8762A" stroke="#A05A20" stroke-width="1.5"/>
+        <ellipse cx="36" cy="28" rx="30" ry="12" fill="#D4824A" stroke="#A05A20" stroke-width="1.5"/>
+        <ellipse cx="36" cy="28" rx="22" ry="8" fill="#E8A060" opacity="0.5"/>
+        <ellipse cx="36" cy="28" rx="12" ry="5" fill="#F0B878" opacity="0.5"/>
+        <rect x="44" y="34" width="22" height="8" rx="3" fill="#D4824A" stroke="#A05A20" stroke-width="1"/>
+        <rect x="44" y="34" width="22" height="3" rx="1" fill="#E8A060" opacity="0.6"/>
+        <circle cx="26" cy="26" r="7" fill="white"/>
+        <circle cx="46" cy="26" r="7" fill="white"/>
+        <circle cx="27" cy="27" r="3.5" fill="#1A1A1A"/>
+        <circle cx="47" cy="27" r="3.5" fill="#1A1A1A"/>
+        <circle cx="28" cy="25" r="1.2" fill="white"/>
+        <circle cx="48" cy="25" r="1.2" fill="white"/>
+        <path d="M24 36 Q36 44 48 36" fill="none" stroke="#7A3F10" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="18" cy="33" r="5" fill="#FF6B6B" opacity="0.45"/>
+        <circle cx="54" cy="33" r="5" fill="#FF6B6B" opacity="0.45"/>
+        <text x="36" y="56" text-anchor="middle" font-size="7" fill="#7A3F10" font-weight="700">COPPER</text>
+      </svg>
+      <div class="cname">Copper</div>
+      <div class="crole">The Tape</div>
+    </div>
+  </div>
+  <div class="speech-box" id="char-speech">
+    Hi! I am <strong>Sparky</strong> the battery!
+    <span class="sound-wave on" id="wave"><span class="sw-bar"></span><span class="sw-bar"></span><span class="sw-bar"></span><span class="sw-bar"></span><span class="sw-bar"></span></span><br>
+    I give ALL the power! My <strong style="color:#E53935">+ side</strong> pushes electricity out and my <strong style="color:#2196F3">- side</strong> pulls it back in!
+  </div>
+</div>
 
+<!-- CIRCUIT -->
+<div class="scr" id="scr-circ">
+  <div class="circ-wrap">
+    <div class="hint">👆 Tap Sparky or Lumi to learn about them!</div>
+    <svg width="100%" viewBox="0 0 520 200" xmlns="http://www.w3.org/2000/svg">
+      <line x1="74" y1="155" x2="460" y2="155" stroke="#C8762A" stroke-width="9" stroke-linecap="round"/>
+      <line x1="74" y1="155" x2="460" y2="155" stroke="#E8A060" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="74" y1="52" x2="74" y2="155" stroke="#C8762A" stroke-width="9" stroke-linecap="round"/>
+      <line x1="74" y1="52" x2="74" y2="155" stroke="#E8A060" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="74" y1="52" x2="228" y2="52" stroke="#C8762A" stroke-width="9" stroke-linecap="round"/>
+      <line x1="74" y1="52" x2="228" y2="52" stroke="#E8A060" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="312" y1="52" x2="460" y2="52" stroke="#C8762A" stroke-width="9" stroke-linecap="round"/>
+      <line x1="312" y1="52" x2="460" y2="52" stroke="#E8A060" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="460" y1="52" x2="460" y2="155" stroke="#C8762A" stroke-width="9" stroke-linecap="round"/>
+      <line x1="460" y1="52" x2="460" y2="155" stroke="#E8A060" stroke-width="3.5" stroke-linecap="round"/>
+      <circle id="d1" cx="74" cy="100" r="6" fill="#FFD93D" opacity="0"/>
+      <circle id="d2" cx="150" cy="52" r="6" fill="#FFD93D" opacity="0"/>
+      <circle id="d3" cx="370" cy="52" r="6" fill="#FFD93D" opacity="0"/>
+      <circle id="d4" cx="460" cy="100" r="6" fill="#FFD93D" opacity="0"/>
+      <circle id="d5" cx="267" cy="155" r="6" fill="#FFD93D" opacity="0"/>
+      <g id="bat-g" onclick="showInfo('bat')" style="cursor:pointer">
+        <rect x="40" y="26" width="48" height="80" rx="8" fill="#3A3A5C" stroke="#1A1A2E" stroke-width="1.5"/>
+        <rect x="52" y="18" width="24" height="10" rx="3" fill="#8888AA"/>
+        <rect x="46" y="42" width="36" height="4" rx="1" fill="#55557A"/>
+        <rect x="46" y="50" width="36" height="4" rx="1" fill="#55557A"/>
+        <text x="64" y="40" text-anchor="middle" font-size="14" font-weight="800" fill="#FFD93D">+</text>
+        <text x="64" y="92" text-anchor="middle" font-size="12" fill="#AAAACC">-</text>
+        <circle cx="52" cy="68" r="6" fill="white"/>
+        <circle cx="76" cy="68" r="6" fill="white"/>
+        <circle cx="53" cy="69" r="3" fill="#111"/>
+        <circle cx="77" cy="69" r="3" fill="#111"/>
+        <path d="M50 78 Q64 85 78 78" fill="none" stroke="#FFD93D" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="46" cy="66" r="4" fill="#FF6B6B" opacity="0.45"/>
+        <circle cx="82" cy="66" r="4" fill="#FF6B6B" opacity="0.45"/>
+        <text x="64" y="120" text-anchor="middle" font-size="10" fill="#FF6B35" font-weight="700">SPARKY</text>
+      </g>
+      <g id="led-g" onclick="showInfo('led')" style="cursor:pointer">
+        <ellipse id="led-glow" cx="270" cy="36" rx="40" ry="26" fill="#A5D6A7" opacity="0"/>
+        <path d="M244 52 Q244 12 270 12 Q296 12 296 52 Z" fill="#4CAF50" stroke="#2E7D32" stroke-width="1.5"/>
+        <path d="M250 28 Q254 20 264 16" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+        <rect x="244" y="50" width="52" height="10" rx="3" fill="#BDBDBD" stroke="#9E9E9E" stroke-width="1"/>
+        <line x1="258" y1="60" x2="258" y2="74" stroke="#9E9E9E" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="282" y1="60" x2="282" y2="68" stroke="#9E9E9E" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="260" cy="34" r="6" fill="white"/>
+        <circle cx="280" cy="34" r="6" fill="white"/>
+        <circle cx="261" cy="35" r="3" fill="#111"/>
+        <circle cx="281" cy="35" r="3" fill="#111"/>
+        <path d="M257 44 Q270 51 283 44" fill="none" stroke="#1B5E20" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="248" cy="40" r="4" fill="#FF6B6B" opacity="0.4"/>
+        <circle cx="292" cy="40" r="4" fill="#FF6B6B" opacity="0.4"/>
+        <line id="r1" x1="270" y1="10" x2="270" y2="3" stroke="#FFD93D" stroke-width="3" stroke-linecap="round" opacity="0"/>
+        <line id="r2" x1="248" y1="16" x2="242" y2="10" stroke="#FFD93D" stroke-width="3" stroke-linecap="round" opacity="0"/>
+        <line id="r3" x1="292" y1="16" x2="298" y2="10" stroke="#FFD93D" stroke-width="3" stroke-linecap="round" opacity="0"/>
+        <text x="270" y="92" text-anchor="middle" font-size="10" fill="#4CAF50" font-weight="700">LUMI</text>
+      </g>
+      <text x="90" y="46" font-size="9" fill="#E53935" font-weight="700">+ out</text>
+      <text x="90" y="168" font-size="9" fill="#2196F3" font-weight="700">- in</text>
+      <text x="150" y="42" text-anchor="middle" font-size="8" fill="#A05A20">copper tape</text>
+      <text x="370" y="42" text-anchor="middle" font-size="8" fill="#A05A20">copper tape</text>
+    </svg>
+  </div>
+  <div class="info-panel" id="info-panel">Tap Sparky or Lumi above to learn about them!</div>
+  <button class="big-btn" id="flow-btn" style="background:#4CAF50;color:#fff" onclick="toggleFlow()">Turn electricity ON! ⚡</button>
+  <div class="elec-indicator" id="elec-indicator">~ ~ ~ electricity is flowing ~ ~ ~</div>
+</div>
 
-I give ALL the power! My + side pushes electricity out and my - side pulls it back in!
+<!-- BUILD -->
+<div class="scr" id="scr-build">
+  <div class="prog-label" id="plabel">0 of 6 steps done — keep going!</div>
+  <div class="prog-track"><div class="prog-fill" id="pfill" style="width:0%"></div></div>
+  <div class="steps-wrap" id="steps-wrap"></div>
+</div>
+
+<!-- QUIZ -->
+<div class="scr" id="scr-quiz">
+  <div class="qwrap" id="qwrap">
+    <span class="qface" id="qface">🤔</span>
+    <div class="qscore" id="qscore"></div>
+    <div class="qtxt" id="qtxt"></div>
+    <div class="qopts" id="qopts"></div>
+    <div class="qfb" id="qfb"></div>
+    <button class="qnext" id="qnext" onclick="nextQ()" style="display:none">Next question ➡️</button>
+  </div>
+  <div class="celebrate" id="celebrate" style="display:none">
+    <div class="confetti-row">🎊 🎉 🌟 🎊 🎉</div>
+    <span class="big">🏆</span>
+    <h2>Amazing job!</h2>
+    <p>You finished all the questions!</p>
+    <div class="cert">
+      <span class="medal" id="medal">🥇</span>
+      <h3 id="cert-title">Gold Scientist!</h3>
+      <p id="cert-score"></p>
+    </div>
+    <button class="big-btn" style="background:#FF6B35;color:#fff;margin-top:10px" onclick="restartQuiz()">Play again! 🔄</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   AUDIO ENGINE
+═══════════════════════════════════════════════════════ */
+var AC = null;
+var elecNodes = null; // continuous electricity sound nodes
+
+function getAC(){
+  if(!AC) AC = new (window.AudioContext||window.webkitAudioContext)();
+  if(AC.state==='suspended') AC.resume();
+  return AC;
+}
+
+function tone(freq, type, dur, vol, t0){
+  var ac=getAC(), osc=ac.createOscillator(), g=ac.createGain();
+  osc.connect(g); g.connect(ac.destination);
+  osc.type=type||'sine';
+  osc.frequency.setValueAtTime(freq, ac.currentTime+(t0||0));
+  g.gain.setValueAtTime(vol||0.25, ac.currentTime+(t0||0));
+  g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime+(t0||0)+dur);
+  osc.start(ac.currentTime+(t0||0));
+  osc.stop(ac.currentTime+(t0||0)+dur+0.05);
+}
+
+function noise(dur, vol, freq, t0){
+  var ac=getAC();
+  var buf=ac.createBuffer(1,ac.sampleRate*dur,ac.sampleRate);
+  var d=buf.getChannelData(0);
+  for(var i=0;i<d.length;i++) d[i]=(Math.random()*2-1);
+  var src=ac.createBufferSource(), g=ac.createGain(), f=ac.createBiquadFilter();
+  f.type='bandpass'; f.frequency.value=freq||600;
+  src.buffer=buf; src.connect(f); f.connect(g); g.connect(ac.destination);
+  g.gain.setValueAtTime(vol||0.15, ac.currentTime+(t0||0));
+  g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime+(t0||0)+dur);
+  src.start(ac.currentTime+(t0||0)); src.stop(ac.currentTime+(t0||0)+dur+0.05);
+}
+
+/* Continuous electricity hum — looping oscillators */
+function startElecSound(){
+  if(elecNodes) return;
+  var ac=getAC();
+  var master=ac.createGain(); master.gain.value=0; master.connect(ac.destination);
+  /* hum layers */
+  var o1=ac.createOscillator(), o2=ac.createOscillator(), o3=ac.createOscillator();
+  var g1=ac.createGain(), g2=ac.createGain(), g3=ac.createGain();
+  o1.type='sawtooth'; o1.frequency.value=60;  g1.gain.value=0.3;
+  o2.type='square';   o2.frequency.value=120; g2.gain.value=0.15;
+  o3.type='sine';     o3.frequency.value=180; g3.gain.value=0.1;
+  o1.connect(g1); g1.connect(master);
+  o2.connect(g2); g2.connect(master);
+  o3.connect(g3); g3.connect(master);
+  /* light flicker: LFO on o3 frequency */
+  var lfo=ac.createOscillator(), lfoG=ac.createGain();
+  lfo.frequency.value=8; lfoG.gain.value=15;
+  lfo.connect(lfoG); lfoG.connect(o3.frequency);
+  o1.start(); o2.start(); o3.start(); lfo.start();
+  /* fade in */
+  master.gain.setValueAtTime(0, ac.currentTime);
+  master.gain.linearRampToValueAtTime(0.35, ac.currentTime+0.6);
+  elecNodes={master:master,oscs:[o1,o2,o3,lfo]};
+}
+
+function stopElecSound(){
+  if(!elecNodes) return;
+  var ac=getAC(), m=elecNodes.master;
+  m.gain.setValueAtTime(m.gain.value, ac.currentTime);
+  m.gain.linearRampToValueAtTime(0, ac.currentTime+0.5);
+  var oscs=elecNodes.oscs;
+  setTimeout(function(){oscs.forEach(function(o){try{o.stop();}catch(e){}});}, 600);
+  elecNodes=null;
+}
+
+/* Sparky intro: electric zap sequence */
+function sfxSparky(){
+  noise(0.05,0.3,200,0); noise(0.04,0.25,400,0.06);
+  tone(80,'sawtooth',0.12,0.28,0); tone(120,'sawtooth',0.1,0.2,0.05);
+  tone(523,'sine',0.1,0.18,0.22); tone(659,'sine',0.12,0.18,0.34);
+}
+
+/* Lumi intro: sparkly ascending chime */
+function sfxLumi(){
+  [523,659,784,1047,1319,2093].forEach(function(f,i){
+    tone(f,'sine',0.2,0.18,i*0.09);
+    tone(f*2,'sine',0.08,0.07,i*0.09);
+  });
+}
+
+/* Copper intro: metallic clank */
+function sfxCopper(){
+  noise(0.04,0.35,900,0); noise(0.03,0.2,500,0.05);
+  tone(300,'sawtooth',0.06,0.22,0);
+  tone(440,'sine',0.15,0.14,0.1); tone(350,'sine',0.12,0.1,0.22);
+}
+
+/* Click pop */
+function sfxClick(){
+  tone(800,'sine',0.04,0.14,0); tone(400,'sine',0.05,0.1,0.03);
+}
+
+/* Step done: rising 3-note chime */
+function sfxDone(){
+  tone(523,'sine',0.1,0.22,0); tone(784,'sine',0.14,0.22,0.13); tone(1047,'sine',0.18,0.22,0.26);
+}
+
+/* ─── CORRECT answer: fanfare burst ─── */
+function sfxCorrect(){
+  /* shiny chord */
+  [523,659,784].forEach(function(f,i){ tone(f,'sine',0.35,0.2,0.05*i); });
+  tone(1047,'sine',0.4,0.22,0.18);
+  noise(0.08,0.15,1200,0.2);
+  /* rising tail */
+  [784,1047,1319,1568].forEach(function(f,i){ tone(f,'sine',0.12,0.15,0.35+i*0.08); });
+}
+
+/* ─── WRONG answer: sad trombone + encourage ─── */
+function sfxWrong(){
+  tone(392,'sawtooth',0.12,0.25,0);
+  tone(349,'sawtooth',0.14,0.25,0.1);
+  tone(311,'sawtooth',0.18,0.25,0.22);
+  /* gentle encourage bounce after */
+  tone(523,'sine',0.1,0.15,0.55);
+  tone(659,'sine',0.12,0.15,0.67);
+}
+
+/* Final celebration: full fanfare */
+function sfxCelebrate(){
+  var melody=[523,659,784,1047,784,1047,1319,1047,1319,1568];
+  melody.forEach(function(f,i){ tone(f,'sine',0.22,0.22,i*0.1); });
+  noise(0.1,0.2,1500,0.2); noise(0.1,0.2,800,0.5);
+  tone(2093,'sine',0.35,0.2,1.05);
+}
+
+/* ═══════════════════════════════════════════════════════
+   SPEECH SYNTHESIS
+═══════════════════════════════════════════════════════ */
+var synth = window.speechSynthesis;
+var currentUtter = null;
+var talkingChar = null;
+
+function stopSpeech(){
+  if(synth) synth.cancel();
+  if(talkingChar){
+    document.getElementById('cc-'+talkingChar).classList.remove('talking');
+    talkingChar=null;
+  }
+  var w=document.getElementById('wave');
+  if(w) w.className='sound-wave';
+}
+
+function speak(text, charId, pitch, rate){
+  if(!synth) return;
+  stopSpeech();
+  var utter=new SpeechSynthesisUtterance(text);
+  utter.pitch = pitch||1.2;
+  utter.rate  = rate ||0.95;
+  utter.volume= 1;
+  /* pick a friendly voice if available */
+  var voices=synth.getVoices();
+  var pick=null;
+  voices.forEach(function(v){
+    if(!pick && (v.lang.indexOf('en')===0)) pick=v;
+  });
+  if(pick) utter.voice=pick;
+  talkingChar=charId;
+  if(charId){
+    var el=document.getElementById('cc-'+charId);
+    if(el) el.classList.add('talking');
+  }
+  var w=document.getElementById('wave');
+  if(w) w.className='sound-wave on';
+  utter.onend=function(){
+    stopSpeech();
+  };
+  synth.speak(utter);
+  currentUtter=utter;
+}
+
+/* ═══════════════════════════════════════════════════════
+   DATA
+═══════════════════════════════════════════════════════ */
+var chars={
+  sparky:{
+    sfx:sfxSparky, pitch:0.85, rate:0.9,
+    say:"Hi! I am Sparky the battery! Zap! I give ALL the power to the circuit! My positive plus side pushes electricity out, and my negative minus side pulls it back in! Without me, nothing works!",
+    html:'Hi! I am <strong>Sparky</strong> the battery! &#x26A1;<br>I give ALL the power! My <strong style="color:#E53935">+ side</strong> pushes electricity out and my <strong style="color:#2196F3">- side</strong> pulls it back in!'
+  },
+  lumi:{
+    sfx:sfxLumi, pitch:1.5, rate:1.0,
+    say:"Hiya! I am Lumi the LED! When electricity flows through me, I glow! Yay! My long leg connects to the positive side, and my short leg to the negative side. I only work one way!",
+    html:'Hiya! I am <strong>Lumi</strong> the LED! &#x1F4A1;<br>When electricity flows through me I glow! My <strong style="color:#E53935">long leg = +</strong> and my <strong style="color:#2196F3">short leg = -</strong>!'
+  },
+  copper:{
+    sfx:sfxCopper, pitch:1.0, rate:0.88,
+    say:"Hey there! I am Copper the tape! Clank! Electricity travels along me like a little road! I am a conductor. That means electricity loves running through metal like me! Cloth and thread are insulators — electricity cannot go through them!",
+    html:'Hey! I am <strong>Copper</strong> the tape! &#x1FA99;<br>Electricity travels along me like a little road! I am a <strong>conductor</strong> &#x2014; metal lets electricity run through!'
+  }
+};
+
+var infos={
+  bat:{
+    bg:'#FFF9F5',border:'#FF6B35',sfx:sfxSparky,
+    say:"I am Sparky the battery! My positive top is where electricity comes out. My negative bottom is where it goes back in. I push electricity all the way around the circuit!",
+    html:'<strong style="color:#FF6B35">Sparky the Battery!</strong> &#x1F50B;<br>The <strong style="color:#E53935">+ top</strong> is where electricity comes OUT. The <strong style="color:#2196F3">- bottom</strong> is where it goes back IN.'
+  },
+  led:{
+    bg:'#F0FFF4',border:'#4CAF50',sfx:sfxLumi,
+    say:"I am Lumi the LED! I light up when electricity flows through me! Remember: my long leg goes on the positive side, and my short leg goes on the negative side! I only work one way!",
+    html:'<strong style="color:#4CAF50">Lumi the LED!</strong> &#x1F4A1;<br><strong style="color:#E53935">Long leg = + positive</strong> and <strong style="color:#2196F3">short leg = - negative</strong>. I only work one way!'
+  }
+};
+
+var steps=[
+  {n:1,c:'#FF6B35',icon:'&#x1F392;',title:'Gather your stuff!',body:'You need:<br><br>&#x1F50B; One coin battery (CR2032)<br>&#x1F4A1; One LED light<br>&#x1FA99; Copper tape<br>&#x1F4C4; A sheet of paper',say:'Step one! Gather your stuff! You need one coin battery, one LED light, some copper tape, and a sheet of paper.'},
+  {n:2,c:'#2196F3',icon:'&#x270F;&#xFE0F;',title:'Draw the path!',body:'Draw a big rectangle on your paper.<br><br>&#x2B05;&#xFE0F; Mark the LEFT side for the battery<br>&#x2B06;&#xFE0F; Mark the TOP for the LED<br><br>This is your map!',say:'Step two! Draw a big rectangle on your paper. Mark the left side for the battery and the top for the LED. This is your circuit map!'},
+  {n:3,c:'#C8762A',icon:'&#x1FA99;',title:'Stick copper tape!',body:'Put copper tape along the lines you drew.<br><br>Press it down firmly!<br>Cover 3 sides of the rectangle.<br>Leave a small gap for the LED legs.',say:'Step three! Stick copper tape along the lines you drew. Press it down firmly. Cover three sides of the rectangle and leave a small gap for the LED legs.'},
+  {n:4,c:'#4CAF50',icon:'&#x1F4A1;',title:'Place Lumi the LED!',body:'Put Lumi in the gap in the tape.<br><br>&#x1F534; <strong>Long leg (+)</strong> on the positive tape<br>&#x1F535; <strong>Short leg (-)</strong> on the negative tape<br><br>Press her legs onto the copper!',say:'Step four! Place Lumi the LED in the gap. The long leg goes on the positive tape, and the short leg goes on the negative tape. Press her legs down onto the copper!'},
+  {n:5,c:'#9C27B0',icon:'&#x1F50B;',title:'Add Sparky the battery!',body:'Put the battery on the copper tape.<br><br>&#x2705; <strong>+ side faces UP</strong><br>Press it down firmly.<br>Put a piece of tape over it to hold it!',say:'Step five! Add Sparky the battery on the copper tape. Make sure the positive plus side faces up. Press it down firmly and put a piece of tape over it to hold it!'},
+  {n:6,c:'#F57F17',icon:'&#x1F31F;',title:'Test your circuit!',body:'Is Lumi glowing? You did it! &#x1F389;<br><br>Not working? Try:<br>&#x1F504; Flip the LED around<br>&#x261D;&#xFE0F; Press all tape connections down<br>&#x1F50B; Check battery + side faces up',say:'Step six! Test your circuit! Is Lumi glowing? Amazing, you did it! If not, try flipping the LED around, pressing all the tape down firmly, and making sure the battery positive side faces up!'}
+];
+
+var qs=[
+  {face:'&#x1F50B;',q:'What does a battery do?',opts:['It lights up!','It gives power!','It blocks electricity','It makes noise'],c:1,
+   good:'Brilliant! YES! A battery gives power to the whole circuit! Well done!',
+   bad:'Ohhh not quite! The battery gives power — it pushes electricity around! Try again, you can do it!'},
+  {face:'&#x1FA99;',q:'Why do we use copper tape?',opts:['It looks pretty','It is sticky','Electricity flows through it!','It is very soft'],c:2,
+   good:'Fantastic! Copper is a conductor — electricity loves travelling through it! Amazing!',
+   bad:'Almost there! We use copper tape because electricity flows through it easily! Keep going, you are doing great!'},
+  {face:'&#x1F4A1;',q:'Which leg of the LED goes on the + side?',opts:['The short leg','They are the same','The long leg!','There is no leg'],c:2,
+   good:'Super! The long leg is always the positive plus side! You are so clever!',
+   bad:'Nearly! Remember, the LONG leg is the positive plus side! You will get it next time!'},
+  {face:'&#x1F9F5;',q:'Can electricity flow through thread?',opts:['Yes!','No!','Sometimes','Only red thread'],c:1,
+   good:'Correct! Thread is an insulator — electricity cannot flow through it! Excellent thinking!',
+   bad:'Not this time! Thread is an insulator — electricity gets stuck and cannot pass through! Keep trying!'},
+  {face:'&#x26A1;',q:'What must a circuit be to work?',opts:['A straight line','A triangle','A closed loop!','A square'],c:2,
+   good:'Wonderful! Electricity needs a complete closed loop to flow all the way around! You are a real scientist!',
+   bad:'So close! Electricity needs a closed loop — a complete path to travel around! You are doing brilliantly!'}
+];
+
+/* ═══════════════════════════════════════════════════════
+   APP STATE
+═══════════════════════════════════════════════════════ */
+var totalStars=0,flowOn=false,openStep=null,doneSteps={};
+var qi=0,score=0,answered=false,animId=null,dotT=0;
+
+/* ─── navigation ─── */
+function go(id){
+  sfxClick();
+  stopSpeech();
+  if(flowOn && id!=='circ'){ /* keep electricity running */ }
+  ['team','circ','build','quiz'].forEach(function(s){
+    document.getElementById('scr-'+s).className='scr'+(s===id?' on':'');
+    document.getElementById('nb-'+s).className='nb'+(s===id?' on':'');
+  });
+  if(id==='build') renderSteps();
+  if(id==='quiz'){qi=0;score=0;answered=false;document.getElementById('celebrate').style.display='none';document.getElementById('qwrap').style.display='block';renderQ();}
+}
+
+/* ─── friends ─── */
+function pickChar(id){
+  stopSpeech();
+  ['sparky','lumi','copper'].forEach(function(k){
+    document.getElementById('cc-'+k).className='cc'+(k===id?' on':'');
+  });
+  var el=document.getElementById('cc-'+id);
+  el.classList.add('bounce');
+  setTimeout(function(){el.classList.remove('bounce');},400);
+  chars[id].sfx();
+  document.getElementById('char-speech').innerHTML=chars[id].html+' <span class="sound-wave on" id="wave"><span class="sw-bar"></span><span class="sw-bar"></span><span class="sw-bar"></span><span class="sw-bar"></span><span class="sw-bar"></span></span>';
+  /* speak after short sfx delay */
+  setTimeout(function(){ speak(chars[id].say, id, chars[id].pitch, chars[id].rate); }, 350);
+}
+
+/* ─── circuit info ─── */
+function showInfo(id){
+  infos[id].sfx();
+  var p=document.getElementById('info-panel');
+  p.style.background=infos[id].bg;
+  p.style.borderColor=infos[id].border;
+  p.innerHTML=infos[id].html;
+  setTimeout(function(){ speak(infos[id].say, null, id==='bat'?0.85:1.5, 0.95); },300);
+}
+
+/* ─── electricity toggle ─── */
+function toggleFlow(){
+  flowOn=!flowOn;
+  var btn=document.getElementById('flow-btn');
+  var glow=document.getElementById('led-glow');
+  var r1=document.getElementById('r1'),r2=document.getElementById('r2'),r3=document.getElementById('r3');
+  var ind=document.getElementById('elec-indicator');
+  if(flowOn){
+    startElecSound();
+    speak("Electricity is flowing! Look at Lumi glow!", null, 1.3, 1.0);
+    btn.textContent='Turn electricity OFF! 💤';
+    btn.style.background='#E53935';
+    glow.setAttribute('opacity','0.65');
+    r1.setAttribute('opacity','1'); r2.setAttribute('opacity','1'); r3.setAttribute('opacity','1');
+    ind.className='elec-indicator on';
+    dotT=0; animateDots();
+    earnStar();
+  } else {
+    stopElecSound();
+    stopSpeech();
+    btn.textContent='Turn electricity ON! ⚡';
+    btn.style.background='#4CAF50';
+    glow.setAttribute('opacity','0');
+    r1.setAttribute('opacity','0'); r2.setAttribute('opacity','0'); r3.setAttribute('opacity','0');
+    ind.className='elec-indicator';
+    ['d1','d2','d3','d4','d5'].forEach(function(did){document.getElementById(did).setAttribute('opacity','0');});
+    if(animId) cancelAnimationFrame(animId);
+    sfxClick();
+  }
+}
+
+function animateDots(){
+  dotT=(dotT+1.4)%100;
+  var segs=[
+    {id:'d1',x1:74,y1:155,x2:74,y2:52},
+    {id:'d2',x1:74,y1:52,x2:228,y2:52},
+    {id:'d3',x1:312,y1:52,x2:460,y2:52},
+    {id:'d4',x1:460,y1:52,x2:460,y2:155},
+    {id:'d5',x1:460,y1:155,x2:74,y2:155}
+  ];
+  segs.forEach(function(s,i){
+    var t=((dotT/100)+(i/segs.length))%1;
+    var el=document.getElementById(s.id);
+    el.setAttribute('cx', s.x1+(s.x2-s.x1)*t);
+    el.setAttribute('cy', s.y1+(s.y2-s.y1)*t);
+    el.setAttribute('opacity','0.92');
+  });
+  if(flowOn) animId=requestAnimationFrame(animateDots);
+}
+
+/* ─── stars ─── */
+function earnStar(){
+  if(totalStars<5){
+    document.getElementById('s'+totalStars).classList.add('lit');
+    totalStars++;
+  }
+}
+
+/* ─── build steps ─── */
+function renderSteps(){
+  var wrap=document.getElementById('steps-wrap');
+  wrap.innerHTML='';
+  steps.forEach(function(s,i){
+    var done=!!doneSteps[i], open=openStep===i;
+    var div=document.createElement('div');
+    div.className='sc'+(done?' done':'')+(open?' open':'');
+    div.innerHTML='<div class="sh" onclick="toggleStep('+i+')"><div class="snum" style="background:'+s.c+'">'+s.icon+'</div><div class="stitle">'+s.title+'</div><div class="sarrow">&#9654;</div></div>'
+      +'<div class="sb">'+s.body+(done?'<br><strong style="color:#4CAF50">Completed! &#x2705;</strong>':'<br><button class="done-btn" onclick="markDone(event,'+i+')">Done! &#x2705;</button>')+'</div>';
+    wrap.appendChild(div);
+  });
+  var n=Object.keys(doneSteps).length;
+  document.getElementById('pfill').style.width=Math.round(n/6*100)+'%';
+  var msgs=['Keep going!','Great start!','Halfway there!','Almost done!','So close!','You did it! &#x1F389;'];
+  document.getElementById('plabel').textContent=n+' of 6 steps done \u2014 '+msgs[Math.min(n,5)];
+}
+
+function toggleStep(i){
+  sfxClick();
+  if(openStep===i){
+    openStep=null;
+  } else {
+    openStep=i;
+    setTimeout(function(){ speak(steps[i].say, null, 1.1, 0.95); }, 200);
+  }
+  renderSteps();
+}
+
+function markDone(e,i){
+  e.stopPropagation();
+  sfxDone();
+  speak('Great job! Step '+(i+1)+' is done! Keep going!', null, 1.2, 1.0);
+  doneSteps[i]=true;
+  openStep=(i<5?i+1:null);
+  if(Object.keys(doneSteps).length===6) earnStar();
+  renderSteps();
+}
+
+/* ─── quiz ─── */
+function renderQ(){
+  var q=qs[qi];
+  document.getElementById('qface').innerHTML=q.face;
+  document.getElementById('qscore').textContent='Question '+(qi+1)+' of '+qs.length+'   Score: '+score;
+  document.getElementById('qtxt').textContent=q.q;
+  document.getElementById('qfb').className='qfb';
+  document.getElementById('qnext').style.display='none';
+  answered=false;
+  var opts=document.getElementById('qopts');
+  opts.innerHTML='';
+  q.opts.forEach(function(o,i){
+    var btn=document.createElement('button');
+    btn.className='qo'; btn.textContent=o;
+    btn.onclick=function(){ answer(i); };
+    opts.appendChild(btn);
+  });
+  setTimeout(function(){ speak(q.q, null, 1.2, 0.92); }, 300);
+}
+
+function answer(i){
+  if(answered) return;
+  answered=true;
+  var q=qs[qi];
+  var btns=document.querySelectorAll('.qo');
+  for(var j=0;j<btns.length;j++){
+    btns[j].disabled=true;
+    if(j===q.c) btns[j].className='qo ok';
+    else if(j===i) btns[j].className='qo no';
+  }
+  var correct=(i===q.c);
+  if(correct){ score++; earnStar(); sfxCorrect(); }
+  else { sfxWrong(); }
+  document.getElementById('qface').textContent=correct?'\uD83C\uDF89':'\uD83D\uDE05';
+  var fb=document.getElementById('qfb');
+  fb.className='qfb show '+(correct?'good':'bad');
+  fb.textContent=correct?q.good:q.bad;
+  var nxt=document.getElementById('qnext');
+  nxt.style.display='block';
+  nxt.textContent=(qi===qs.length-1)?'See my result! \uD83C\uDFC6':'Next question \u27A1\uFE0F';
+  document.getElementById('qscore').textContent='Question '+(qi+1)+' of '+qs.length+'   Score: '+score;
+  /* speak feedback after sfx */
+  setTimeout(function(){ speak(correct?q.good:q.bad, null, correct?1.3:1.0, correct?1.0:0.95); }, correct?600:700);
+}
+
+function nextQ(){
+  sfxClick(); stopSpeech();
+  qi++;
+  if(qi>=qs.length){ showResult(); return; }
+  renderQ();
+}
+
+function showResult(){
+  sfxCelebrate();
+  document.getElementById('qwrap').style.display='none';
+  document.getElementById('celebrate').style.display='block';
+  var medals=['\uD83E\uDD49','\uD83E\uDD48','\uD83E\uDD48','\uD83E\uDD47','\uD83E\uDD47','\uD83E\uDD47'];
+  var titles=['Good try!','Nice work!','Well done!','Great job!','Brilliant!','Amazing scientist!'];
+  var sayings=['Good try! You got '+score+' correct! Practice makes perfect!','Nice work! You got '+score+' right! Keep learning!','Well done! '+score+' correct answers! You are getting great!','Great job! '+score+' out of '+qs.length+'! You are really clever!','Brilliant! '+score+' out of '+qs.length+'! You are a science star!','You got all '+qs.length+' correct! You are an amazing scientist! Congratulations!'];
+  document.getElementById('medal').textContent=medals[score]||'\uD83E\uDD47';
+  document.getElementById('cert-title').textContent=titles[score]||'Amazing!';
+  document.getElementById('cert-score').textContent='You got '+score+' out of '+qs.length+' correct!';
+  earnStar();
+  setTimeout(function(){ speak(sayings[score]||sayings[5], null, 1.2, 0.95); }, 1200);
+}
+
+function restartQuiz(){
+  sfxClick(); stopSpeech();
+  qi=0; score=0; answered=false;
+  document.getElementById('celebrate').style.display='none';
+  document.getElementById('qwrap').style.display='block';
+  renderQ();
+}
+
+/* init */
+renderSteps();
+renderQ();
+</script>
+</body>
+</html>
